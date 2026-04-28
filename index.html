@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+body{
+  margin:0;
+  background:#f6e7b6;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:-20px;
+  font-size:24px;
+  animation: fall linear infinite;
+  z-index:1;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(360deg); }
+}
+
+/* FIREWORK */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+/* CARD */
+.card{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  z-index:2;
+}
+
+/* TEXT */
+h1{
+  font-size:42px;
+  color:#ff5e78;
+}
+p{
+  font-size:22px;
+  max-width:480px;
+  line-height:1.8;
+  color:#333;
+}
+button{
+  margin-top:30px;
+  padding:16px 42px;
+  border:none;
+  border-radius:40px;
+  background:#ff5e78;
+  color:white;
+  font-size:22px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* CAKE */
+.cake{
+  font-size:140px;
+  animation: rise 2s ease forwards;
+}
+@keyframes rise{
+  from{ transform:translateY(300px); opacity:0;}
+  to{ transform:translateY(0); opacity:1;}
+}
+
+/* CHARACTERS */
+.chars{
+  display:flex;
+  gap:100px;
+  margin-bottom:25px;
+}
+
+.child{
+  position:relative;
+  width:140px;
+  height:260px;
+  animation:breathe 3s ease-in-out infinite,
+            bounce 4s ease-in-out infinite;
+}
+
+/* HEAD */
+.head{
+  width:140px;
+  height:140px;
+  background:#ffd6a5;
+  border-radius:50%;
+  position:absolute;
+  top:0;
+  z-index:3;
+}
+
+/* FACE */
+.face{
+  position:absolute;
+  top:60px;
+  width:100%;
+  text-align:center;
+}
+.eye{
+  display:inline-block;
+  width:10px;
+  height:10px;
+  background:#333;
+  border-radius:50%;
+  margin:0 16px;
+}
+
+/* MULUT KARTUN */
+.mouth{
+  margin:12px auto 0;
+  width:22px;
+  height:12px;
+  border-bottom:3px solid #333;
+  border-radius:0 0 20px 20px;
+}
+
+/* RAMBUT */
+.boy .hair{
+  position:absolute;
+  top:-10px;
+  left:20px;
+  width:100px;
+  height:40px;
+  background:#333;
+  border-radius:30px 30px 18px 18px;
+  z-index:4;
+}
+.girl .hair{
+  position:absolute;
+  top:-5px;
+  left:0;
+  width:140px;
+  height:200px;
+  background:#4a2c2a;
+  border-radius:70px 70px 40px 40px;
+  z-index:1;
+}
+
+/* AKSESORIS */
+.girl .bow{
+  position:absolute;
+  top:-18px;
+  right:8px;
+  font-size:26px;
+  z-index:6;
+}
+
+/* BODY */
+.body{
+  position:absolute;
+  top:130px;
+  left:20px;
+  width:100px;
+  height:80px;
+  border-radius:25px;
+  z-index:2;
+}
+.boy .body{ background:#4da6ff; }
+.girl .body{ background:#ff9ecb; }
+
+/* ARM */
+.arm{
+  position:absolute;
+  width:16px;
+  height:50px;
+  background:#ffd6a5;
+  border-radius:10px;
+  top:140px;
+  z-index:3;
+}
+.arm.left{ left:0; }
+.arm.right{
+  right:0;
+  transform-origin:top;
+  animation:wave 2.5s ease-in-out infinite;
+}
+
+/* LEGS */
+.legs span{
+  position:absolute;
+  bottom:0;
+  width:20px;
+  height:50px;
+  background:#555;
+  border-radius:10px;
+}
+.legs span:first-child{ left:45px; }
+.legs span:last-child{ right:45px; }
+
+/* CUPCAKE BAWAH (ASLI) */
+.cupcake{
+  position:absolute;
+  bottom:45px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:28px;
+  animation:bob 2s ease-in-out infinite;
+  z-index:4;
+}
+
+/* CUPCAKE DIPEGANG (TAMBAHAN) */
+.cupcake-hand{
+  position:absolute;
+  top:155px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:26px;
+  z-index:6;
+  animation: bob 2s ease-in-out infinite;
+}
+
+/* PROPS */
+.balloon{
+  position:absolute;
+  top:-80px;
+  right:-20px;
+  font-size:34px;
+  animation:float 3s ease-in-out infinite;
+}
+.shadow{
+  position:absolute;
+  bottom:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90px;
+  height:18px;
+  background:rgba(0,0,0,0.25);
+  filter:blur(12px);
+}
+
+/* ANIMATIONS */
+@keyframes breathe{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.02); }
+}
+@keyframes bounce{
+  0%,100%{ top:0; }
+  50%{ top:-8px; }
+}
+@keyframes wave{
+  0%,100%{ transform:rotate(0deg); }
+  50%{ transform:rotate(30deg); }
+}
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-14px); }
+}
+@keyframes bob{
+  0%,100%{ transform:translate(-50%,0); }
+  50%{ transform:translate(-50%,-8px); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="happybirthday.mp3"></audio>
+<canvas id="fx"></canvas>
+
+<div class="card" id="content">
+  <div class="cake">🎂</div>
+  <button onclick="next()">Mulai 🎉</button>
+</div>
+
+<script>
+/* CONFETTI */
+setInterval(()=>{
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.innerHTML=["🎉","🎈","✨","💖","🎊"][Math.floor(Math.random()*5)];
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+},300);
+
+/* FIREWORK */
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+
+function firework(x,y){
+  for(let i=0;i<120;i++){
+    particles.push({
+      x,y,
+      vx:(Math.random()-0.5)*6,
+      vy:(Math.random()-0.5)*6,
+      life:100,
+      size:Math.random()*3+1
+    });
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx; p.y+=p.vy; p.life--;
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+    if(p.life<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+setInterval(()=>firework(Math.random()*canvas.width, Math.random()*canvas.height/2),1400);
+
+/* STEP */
+let step=0;
+const content=document.getElementById("content");
+const music=document.getElementById("music");
+
+function next(){
+  music.play();
+  firework(canvas.width/2, canvas.height/3);
+
+  if(step===0){
+    content.innerHTML=`
+      <div class="chars">
+
+        <div class="child boy">
+          <div class="head">
+            <div class="hair"></div>
+            <div class="face">
+              <span class="eye"></span><span class="eye"></span>
+              <div class="mouth"></div>
+            </div>
+          </div>
+          <div class="balloon">🎈</div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+          <div class="body"></div>
+
+          <!-- CUPCAKE ASLI -->
+          <div class="cupcake">🧁</div>
+
+          <div class="legs"><span></span><span></span></div>
+          <div class="shadow"></div>
+        </div>
+
+        <div class="child girl">
+          <div class="hair"></div>
+          <div class="head">
+            <div class="bow">🎀</div>
+            <div class="face">
+              <span class="eye"></span><span class="eye"></span>
+              <div class="mouth"></div>
+            </div>
+          </div>
+          <div class="balloon">🎈</div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+          <div class="body"></div>
+
+          <!-- CUPCAKE ASLI -->
+          <div class="cupcake">🧁</div>
+
+
+          <div class="legs"><span></span><span></span></div>
+          <div class="shadow"></div>
+        </div>
+
+      </div>
+
+      <h1>🎉 Happy Birthday 🎉</h1>
+      <p>
+        Selamat ulang tahun ke-24, sayang ❤️<br><br>
+        Semoga kamu panjang umur, sehat selalu,
+        bahagia selalu, dan apa yang kamu inginkan
+        serta cita-citakan tercapai.
+      </p>
+
+      <button onclick="next()">Lanjut 🤍</button>
+    `;
+  }
+
+  else if(step===1){
+    content.innerHTML=`
+      <h1>🤍</h1>
+      <p>
+        Terima kasih sudah hadir dan menjadi
+        alasan aku tersenyum :) <br><br>
+      </p>
+    `;
+  }
+
+  step++;
+}
+</script>
+
+</body>
+</html>
